@@ -1,0 +1,26 @@
+{
+  "name": "aniket-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "api": "node server/index.mjs",
+    "api:seed": "node server/seed.mjs"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "express": "5.1.0",
+    "mongodb": "6.16.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5",
+    "vite": "6.3.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
