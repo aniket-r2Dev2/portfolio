@@ -8,7 +8,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test",
     "api": "node server/index.mjs",
-    "api:seed": "node server/seed.mjs"
+    "api:seed": "node server/seed.mjs",
+    "test:browser": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "react": "19.1.0",
@@ -18,7 +19,8 @@
   },
   "devDependencies": {
     "esbuild": "0.25.5",
-    "vite": "6.3.5"
+    "vite": "6.3.5",
+    "playwright": "1.52.0"
   },
   "engines": {
     "node": ">=22"
