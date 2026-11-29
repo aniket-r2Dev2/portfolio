@@ -1,12 +1,13 @@
 import React, {useState,useEffect,useLayoutEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
+import {formatTenure} from './tenure.js';
 
 const h=React.createElement;
 const root=document.documentElement;
 const source=document.querySelector('.site-shell');
 const attrNames={class:'className',for:'htmlFor',tabindex:'tabIndex',viewbox:'viewBox','stroke-linecap':'strokeLinecap','stroke-linejoin':'strokeLinejoin','stroke-width':'strokeWidth','fill-rule':'fillRule','clip-rule':'clipRule',crossorigin:'crossOrigin'};
-const booleans=new Set(['hidden','disabled','checked','multiple','required','selected','readonly']);
+const booleans=new Set(['hidden','disabled','checked','multiple','required','selected','readonly','open']);
 const voids=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
 function toTree(node){
  if(node.nodeType===3)return node.textContent;
@@ -56,6 +57,7 @@ function Portfolio(){
   if(tag==='a'&&typeof props.href==='string'&&props.href.startsWith('#')){props.onClick=()=>setMenu(false);if(props.href==='#'+active&&key.startsWith('nav-'))props.className=(original.className||'')+' active';}
   if(props['data-filter']){const selected=props['data-filter']===filter;props.className=(original.className||'').split(/\s+/).filter(c=>c!=='active').join(' ')+(selected?' active':'');props['aria-pressed']=selected;props.onClick=()=>setFilter(props['data-filter']);}
   if(props['data-category'])props.hidden=filter!=='all'&&!props['data-category'].split(/\s+/).includes(filter);
+  if(props['data-tenure'])return h(tag,props,formatTenure(props['data-tenure']));
   if(id==='year')return h(tag,props,String(new Date().getFullYear()));
   if(voids.has(tag))return h(tag,props);
   return h(tag,props,...children.map((child,i)=>render(child,id==='site-navigation'?'nav-'+i:key+'-'+i)));

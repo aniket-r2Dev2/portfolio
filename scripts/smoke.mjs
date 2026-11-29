@@ -20,6 +20,13 @@ try{
  await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  await page.locator('[data-filter=desktop]').click();assert.equal(await page.locator('[data-category]:visible').count(),1);
  await page.locator('[data-filter=all]').click();assert.equal(await page.locator('[data-category]:visible').count(),4);
+ assert.ok(await page.locator('#engineering-heading').isVisible());
+ assert.match(await page.locator('.hero [data-tenure]').textContent(),/\d+ yr/);
+ const details=page.locator('#experience details').first();
+ await details.locator('summary').click();assert.equal(await details.getAttribute('open'),null);
+ await details.locator('summary').click();assert.notEqual(await details.getAttribute('open'),null);
+ assert.equal(await page.locator('.hero-socials a').count(),3);
+ const resume=await context.newPage();await resume.goto(new URL('resume.html',url).href);assert.ok(await resume.getByRole('heading',{name:'Aniket Anil Kumar'}).isVisible());await resume.close();
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await mobile.goto(url);await mobile.waitForSelector('html[data-react=ready]');await mobile.locator('#menu-toggle').click();assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'true');await mobile.locator('#site-navigation a[href="#experience"]').click();assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
  const fallback=await browser.newContext({javaScriptEnabled:false});const plain=await fallback.newPage();await plain.goto(url);assert.ok(await plain.locator('#experience-heading').isVisible());assert.ok(await plain.locator('#projects-heading').isVisible());

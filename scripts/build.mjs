@@ -7,5 +7,6 @@ await build({entryPoints:['src/portfolio.js'],bundle:true,minify:true,format:'es
 const source=await readFile('index.html','utf8');
 const html=source.replace(/<script type="importmap">[\s\S]*?<\/script>\s*/,'').replace('./src/portfolio.js','./assets/portfolio.js');
 await writeFile('dist/index.html',html);
+await cp('resume.html','dist/resume.html');
 await writeFile('dist/.nojekyll','');
 console.log('Built self-contained static React portfolio.');

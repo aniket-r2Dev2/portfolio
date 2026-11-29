@@ -27,3 +27,6 @@ curl http://localhost:3001/api/profile
 ```
 
 Optional settings: MONGODB_DATABASE (default portfolio), PORT (3001), ALLOWED_ORIGINS (comma-separated origins). Host this separately only if you need a dynamic profile API.
+
+## Roadmap
+Track future improvements in [issue #2](https://github.com/aniket-r2Dev2/portfolio/issues/2). The printable public résumé summary is based on verified LinkedIn details and deliberately omits private contact information.
