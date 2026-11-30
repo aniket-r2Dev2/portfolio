@@ -17,7 +17,7 @@ The build produces `dist/` with bundled React and copied assets, without CDN dep
 
 ## Cloudflare Pages deployment (planned)
 
-See [deployment guide](deploy/cloudflare/README.md) for the free Pages project, build settings and proposed `heyaniket.is-a.dev` registration. GitHub Pages remains active until the new domain is verified. The registration draft is not a submitted domain request.
+See [deployment guide](deploy/cloudflare/README.md) for the free Pages project, build settings and preferred `aniket.pages.dev` hostname (availability pending dashboard confirmation). GitHub Pages remains active until the new domain is verified. The optional is-a.dev registration draft is not a submitted domain request.
 
 ## Optional MERN backend
 
