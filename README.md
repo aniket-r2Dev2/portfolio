@@ -15,6 +15,10 @@ npm run build
 
 The build produces `dist/` with bundled React and copied assets, without CDN dependencies. GitHub Actions validates the source and uploads this build artifact. To publish the bundled artifact instead of the current root branch deployment, switch the repository Pages source to GitHub Actions and configure an artifact deployment workflow; the live URL is unchanged. 
 
+## Cloudflare Pages deployment (planned)
+
+See [deployment guide](deploy/cloudflare/README.md) for the free Pages project, build settings and proposed `heyaniket.is-a.dev` registration. GitHub Pages remains active until the new domain is verified. The registration draft is not a submitted domain request.
+
 ## Optional MERN backend
 
 An Express/MongoDB read-only API exposes the public portfolio profile. It is independent of GitHub Pages and is not hosted by GitHub Pages. The static React frontend does not require the API; it currently uses its local HTML source. No credentials should be committed.

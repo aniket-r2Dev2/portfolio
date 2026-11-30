@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
 const dir=resolve('dist'),mime={'.html':'text/html','.js':'text/javascript','.svg':'image/svg+xml'};
-const server=createServer(async(req,res)=>{try{let path=new URL(req.url,'http://localhost').pathname.replace(/^\/portfolio\//,'');if(!path)path='index.html';const full=resolve(dir,path);if(!full.startsWith(dir+'/'))throw Error('Invalid path');const bytes=await readFile(full);res.setHeader('Content-Type',mime[extname(full)]||'application/octet-stream');res.end(bytes);}catch{res.statusCode=404;res.end('Not found');}});
+const server=createServer(async(req,res)=>{try{let path=new URL(req.url,'http://localhost').pathname.replace(/^\/portfolio\//,'').replace(/^\//,'');if(!path)path='index.html';const full=resolve(dir,path);if(!full.startsWith(dir+'/'))throw Error('Invalid path');const bytes=await readFile(full);res.setHeader('Content-Type',mime[extname(full)]||'application/octet-stream');res.end(bytes);}catch{res.statusCode=404;res.end('Not found');}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/portfolio/';
 let browser;
@@ -33,5 +33,17 @@ try{
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await mobile.goto(url);await mobile.waitForSelector('html[data-react=ready]');await mobile.locator('#menu-toggle').click();assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'true');await mobile.locator('#site-navigation a[href="#experience"]').click();assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
  const fallback=await browser.newContext({javaScriptEnabled:false});const plain=await fallback.newPage();await plain.goto(url);assert.ok(await plain.locator('#experience-heading').isVisible());assert.ok(await plain.locator('#projects-heading').isVisible());
- console.log('Desktop, mobile, React controls, reduced motion and static fallback passed.');
+ // Also serve the exact same bundled output at the root of a Cloudflare-style origin.
+ const rootUrl=new URL('/',url).href;
+ const cf=await context.newPage();
+ await cf.route('https://esm.sh/**',route=>route.abort());
+ const cfErrors=[];cf.on('pageerror',e=>cfErrors.push(e.message));
+ await cf.goto(rootUrl);await cf.waitForSelector('html[data-react=ready]');
+ assert.ok(await cf.locator('#engineering-heading').isVisible());
+ assert.equal(await cf.locator('#credentials .credential-card').count(),11);
+ assert.equal(await cf.locator('script[type=importmap]').count(),0);
+ const rootResume=await cf.request.get(new URL('resume.html',rootUrl).href);assert.equal(rootResume.status(),200);
+ const bundle=await cf.request.get(new URL('assets/portfolio.js',rootUrl).href);assert.equal(bundle.status(),200);
+ assert.deepEqual(cfErrors,[]);
+ console.log('Desktop, mobile, React controls, reduced motion, static fallback and root-path bundled deployment passed.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
