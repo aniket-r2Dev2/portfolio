@@ -27,6 +27,9 @@ try{
  await details.locator('summary').click();assert.notEqual(await details.getAttribute('open'),null);
  assert.equal(await page.locator('.hero-socials a').count(),3);
  const resume=await context.newPage();await resume.goto(new URL('resume.html',url).href);assert.ok(await resume.getByRole('heading',{name:'Aniket Anil Kumar'}).isVisible());await resume.close();
+ assert.equal(await page.locator('#credentials .credential-card').count(),11);
+ assert.ok(await page.getByRole('link',{name:'View credential for Building with the Claude API'}).isVisible());
+ assert.ok(await page.locator('.credential-expired').getByText('Expired Sep 2025').isVisible());
  assert.deepEqual(errors,[]);
  const mobile=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await mobile.goto(url);await mobile.waitForSelector('html[data-react=ready]');await mobile.locator('#menu-toggle').click();assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'true');await mobile.locator('#site-navigation a[href="#experience"]').click();assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
  const fallback=await browser.newContext({javaScriptEnabled:false});const plain=await fallback.newPage();await plain.goto(url);assert.ok(await plain.locator('#experience-heading').isVisible());assert.ok(await plain.locator('#projects-heading').isVisible());
