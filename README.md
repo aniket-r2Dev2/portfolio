@@ -1,6 +1,7 @@
 # Aniket Anil Kumar — Portfolio
 
-Live: https://aniket-r2dev2.github.io/portfolio/
+Live: https://aniketk.pages.dev/
+GitHub Pages fallback: https://aniket-r2dev2.github.io/portfolio/
 
 ## Architecture
 
@@ -13,11 +14,11 @@ npm test
 npm run build
 ```
 
-The build produces `dist/` with bundled React and copied assets, without CDN dependencies. GitHub Actions validates the source and uploads this build artifact. To publish the bundled artifact instead of the current root branch deployment, switch the repository Pages source to GitHub Actions and configure an artifact deployment workflow; the live URL is unchanged. 
+The build produces `dist/` with bundled React and copied assets, without CDN dependencies. GitHub Actions validates the source and uploads this build artifact. To publish the bundled artifact instead of the current root branch deployment, switch the repository Pages source to GitHub Actions and configure an artifact deployment workflow; the live URL is unchanged.
 
-## Cloudflare Pages deployment (planned)
+## Cloudflare Pages
 
-See [deployment guide](deploy/cloudflare/README.md) for the free Pages project, build settings and preferred `aniket.pages.dev` hostname (availability pending dashboard confirmation). GitHub Pages remains active until the new domain is verified. The optional is-a.dev registration draft is not a submitted domain request.
+The portfolio is live at [aniketk.pages.dev](https://aniketk.pages.dev/), connected to `main` and built with `npm run build` into `dist/`. The preferred `aniket.pages.dev` hostname was unavailable, so Cloudflare assigned `aniketk.pages.dev`. See the [deployment guide](deploy/cloudflare/README.md) for the project settings. GitHub Pages remains active as a fallback at https://aniket-r2dev2.github.io/portfolio/. The optional is-a.dev registration draft is not a submitted domain request.
 
 ## Optional MERN backend
 
@@ -33,4 +34,5 @@ curl http://localhost:3001/api/profile
 Optional settings: MONGODB_DATABASE (default portfolio), PORT (3001), ALLOWED_ORIGINS (comma-separated origins). Host this separately only if you need a dynamic profile API.
 
 ## Roadmap
+
 Track future improvements in [issue #2](https://github.com/aniket-r2Dev2/portfolio/issues/2). The printable public résumé summary is based on verified LinkedIn details and deliberately omits private contact information.
