@@ -1,14 +1,5 @@
-import {build} from 'esbuild';
-import {readFile,mkdir,writeFile,cp,rm} from 'node:fs/promises';
+import {mkdir,cp,rm} from 'node:fs/promises';
 await rm('dist',{recursive:true,force:true});
-await mkdir('dist/assets',{recursive:true});
-await cp('assets','dist/assets',{recursive:true});
-await build({entryPoints:['src/portfolio.js'],bundle:true,minify:true,format:'esm',target:['es2022'],outfile:'dist/assets/portfolio.js',define:{'process.env.NODE_ENV':'"production"'}});
-const source=await readFile('index.html','utf8');
-const html=source.replace(/<script type="importmap">[\s\S]*?<\/script>\s*/,'').replace('./src/portfolio.js','./assets/portfolio.js');
-await writeFile('dist/index.html',html);
-await cp('deploy/cloudflare/_headers','dist/_headers');
-await cp('deploy/cloudflare/404.html','dist/404.html');
-await cp('resume.html','dist/resume.html');
-await writeFile('dist/.nojekyll','');
-console.log('Built self-contained static React portfolio.');
+await mkdir('dist',{recursive:true});
+for(const path of ['index.html','resume.html','404.html','assets','src','CNAME','.nojekyll','robots.txt','sitemap.xml'])await cp(path,'dist/'+path,{recursive:true});
+console.log('Prepared static portfolio — no compilation or runtime dependencies.');

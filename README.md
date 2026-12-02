@@ -1,10 +1,10 @@
 # Aniket Anil Kumar
 
-Senior Software Engineer at Okta. Building secure systems, agentic AI and open-source tools.
+Senior Software Engineer at Okta. Secure systems, agentic AI and open-source tools.
 
 **[heyaniket.com](https://heyaniket.com/)**
 
-## Development
+HTML, CSS and JavaScript. No runtime dependencies.
 
 ```sh
 npm install
