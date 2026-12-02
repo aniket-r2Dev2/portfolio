@@ -1,8 +1,24 @@
-# Cloudflare Pages
+# Cloudflare Pages and GitHub Pages
 
-Status: live at https://heyaniket.com/ through the `aniketk` Pages project. The project is connected to `main`, with `npm run build` and `dist` output. Keep https://aniketk.pages.dev/ and https://aniket-r2dev2.github.io/portfolio/ available as fallbacks.
+The primary portfolio is served by GitHub Pages at https://heyaniket.com/. The custom domain is saved in repository Pages settings, the site publishes from `main` at the repository root, and HTTPS enforcement is enabled.
 
-## Project configuration
+## GitHub Pages DNS configuration
+
+The Cloudflare DNS zone for `heyaniket.com` contains these DNS-only records:
+
+| Type | Name | Content |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | aniket-r2dev2.github.io |
+
+The apex `CNAME` to Cloudflare Pages was removed. Existing iCloud Mail records were preserved. GitHub Pages holds `heyaniket.com` as its custom domain and redirects the `www` variant to the apex.
+
+## Cloudflare Pages backup
+
+The `aniketk` Cloudflare Pages project remains connected to `aniket-r2Dev2/portfolio` on `main`, with `npm run build` and `dist` output. It is available at https://aniketk.pages.dev/ and does not own the custom domain.
 
 | Setting | Value |
 | --- | --- |
@@ -16,13 +32,11 @@ Status: live at https://heyaniket.com/ through the `aniketk` Pages project. The 
 | NODE_VERSION | 22 |
 | PUBLIC_SITE_URL | https://heyaniket.com/ |
 
-No backend credentials or paid hosting are needed. The public site bundles React locally and copies the printable public résumé and assets. Cloudflare Pages manages DNS routing and HTTPS for the custom domain.
+No backend credentials or paid hosting are needed. The public site bundles React locally and copies the printable public résumé and assets.
 
-## Verification
+## References
 
-The production site responds over HTTPS. The homepage and résumé load, the bundled React module is referenced, the theme toggle and project filter respond, and Open Graph metadata points to the production hostname. The GitHub Pages fallback remains published.
-
-References:
-- https://developers.cloudflare.com/pages/get-started/git-integration/
-- https://developers.cloudflare.com/pages/platform/known-issues/
-- https://developers.cloudflare.com/pages/configuration/build-configuration/
+- [GitHub Pages custom-domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
+- [GitHub Pages DNS and apex records](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+- [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)
+- [Cloudflare Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
