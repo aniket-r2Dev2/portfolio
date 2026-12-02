@@ -2,7 +2,7 @@
 
 Personal portfolio of Aniket Anil Kumar, Senior Software Engineer at Okta.
 
-[heyaniket.com](https://heyaniket.com/) · [Cloudflare Pages backup](https://aniketk.pages.dev/)
+[heyaniket.com](https://heyaniket.com/)
 
 ## Run locally
 
@@ -15,4 +15,4 @@ npm run build
 
 ## Hosting
 
-GitHub Pages serves the site from the `main` branch root. The Cloudflare Pages backup publishes the bundled build from `dist/`.
+The portfolio is hosted on GitHub Pages at [heyaniket.com](https://heyaniket.com/).
