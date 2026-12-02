@@ -1,6 +1,7 @@
 # Aniket Anil Kumar — Portfolio
 
-Live: https://aniketk.pages.dev/
+Live: https://heyaniket.com/
+Cloudflare Pages project: https://aniketk.pages.dev/
 GitHub Pages fallback: https://aniket-r2dev2.github.io/portfolio/
 
 ## Architecture
@@ -18,7 +19,7 @@ The build produces `dist/` with bundled React and copied assets, without CDN dep
 
 ## Cloudflare Pages
 
-The portfolio is live at [aniketk.pages.dev](https://aniketk.pages.dev/), connected to `main` and built with `npm run build` into `dist/`. The preferred `aniket.pages.dev` hostname was unavailable, so Cloudflare assigned `aniketk.pages.dev`. See the [deployment guide](deploy/cloudflare/README.md) for the project settings. GitHub Pages remains active as a fallback at https://aniket-r2dev2.github.io/portfolio/. The optional is-a.dev registration draft is not a submitted domain request.
+The portfolio is hosted on Cloudflare Pages at [heyaniket.com](https://heyaniket.com/) through the `aniketk` project, connected to `main` and built with `npm run build` into `dist`. The Pages project hostname remains [aniketk.pages.dev](https://aniketk.pages.dev/) as a fallback. See the [deployment guide](deploy/cloudflare/README.md) for the project settings. GitHub Pages remains active at https://aniket-r2dev2.github.io/portfolio/ as another fallback.
 
 ## Optional MERN backend
 
