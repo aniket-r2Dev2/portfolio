@@ -1,10 +1,10 @@
 # Aniket Anil Kumar
 
-Personal portfolio of Aniket Anil Kumar, Senior Software Engineer at Okta.
+Senior Software Engineer at Okta. Building secure systems, agentic AI and open-source tools.
 
-[heyaniket.com](https://heyaniket.com/)
+**[heyaniket.com](https://heyaniket.com/)**
 
-## Run locally
+## Development
 
 ```sh
 npm install
@@ -13,6 +13,4 @@ npm test
 npm run build
 ```
 
-## Hosting
-
-The portfolio is hosted on GitHub Pages at [heyaniket.com](https://heyaniket.com/).
+Hosted on GitHub Pages. [Roadmap](https://github.com/aniket-r2Dev2/portfolio/issues/2).
