@@ -1,8 +1,8 @@
 # Aniket Anil Kumar — Portfolio
 
 Live: https://heyaniket.com/
-Cloudflare Pages project: https://aniketk.pages.dev/
-GitHub Pages fallback: https://aniket-r2dev2.github.io/portfolio/
+GitHub Pages: https://heyaniket.com/
+Cloudflare Pages backup: https://aniketk.pages.dev/
 
 ## Architecture
 
@@ -17,9 +17,9 @@ npm run build
 
 The build produces `dist/` with bundled React and copied assets, without CDN dependencies. GitHub Actions validates the source and uploads this build artifact. To publish the bundled artifact instead of the current root branch deployment, switch the repository Pages source to GitHub Actions and configure an artifact deployment workflow; the live URL is unchanged.
 
-## Cloudflare Pages
+## Hosting
 
-The portfolio is hosted on Cloudflare Pages at [heyaniket.com](https://heyaniket.com/) through the `aniketk` project, connected to `main` and built with `npm run build` into `dist`. The Pages project hostname remains [aniketk.pages.dev](https://aniketk.pages.dev/) as a fallback. See the [deployment guide](deploy/cloudflare/README.md) for the project settings. GitHub Pages remains active at https://aniket-r2dev2.github.io/portfolio/ as another fallback.
+The primary portfolio is served by GitHub Pages at [heyaniket.com](https://heyaniket.com/) from the `main` branch root, with HTTPS enforced. Cloudflare DNS points the apex to GitHub Pages and `www` to `aniket-r2dev2.github.io`; GitHub redirects `www` to the configured apex domain. The separate Cloudflare Pages project remains available at [aniketk.pages.dev](https://aniketk.pages.dev/) as a backup. See the [deployment guide](deploy/cloudflare/README.md) for DNS and project settings.
 
 ## Optional MERN backend
 
