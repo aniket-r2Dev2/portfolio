@@ -14,9 +14,14 @@ try{
  assert.equal(await page.locator('#projects .project').count(),3);
  assert.equal(await page.locator('#opensource .link-row').count(),3);
  assert.match(await page.locator('[data-tenure]').textContent(),/\d+ yr/);
- await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
- await page.reload();await page.waitForSelector('html[data-ready=true]');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+ assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+ assert.equal(await page.locator('meta[name=theme-color]').getAttribute('content'),'#f7f7f5');
+ assert.equal(await page.getByRole('link',{name:'Visit PaperKit website'}).getAttribute('href'),'https://paperkit.heyaniket.com/');
+ assert.equal(await page.getByRole('link',{name:'Visit Voca website'}).getAttribute('href'),'https://voca.heyaniket.com/');
  await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ assert.equal(await page.locator('meta[name=theme-color]').getAttribute('content'),'#171717');
+ await page.reload();await page.waitForSelector('html[data-ready=true]');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ await page.locator('#theme-toggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  const details=page.locator('#experience details').first();
  assert.equal(await details.getAttribute('open'),null);await details.locator('summary').click();assert.notEqual(await details.getAttribute('open'),null);await details.locator('summary').click();assert.equal(await details.getAttribute('open'),null);
  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://heyaniket.com/');

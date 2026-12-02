@@ -7,11 +7,11 @@ const key='aniket-portfolio-theme';
 function setTheme(theme){
  root.dataset.theme=theme;
  themeButton?.setAttribute('aria-label',theme==='light'?'Switch to dark mode':'Switch to light mode');
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='light'?'#f7f7f2':'#0c0e0f');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='light'?'#f7f7f5':'#171717');
 }
 let saved;
 try{saved=localStorage.getItem(key);}catch{}
-setTheme(saved==='light'?'light':'dark');
+setTheme(saved==='dark'?'dark':'light');
 if(themeButton){themeButton.hidden=false;themeButton.addEventListener('click',()=>{const theme=root.dataset.theme==='light'?'dark':'light';setTheme(theme);try{localStorage.setItem(key,theme);}catch{}});}
 function closeMenu(){nav?.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Open navigation menu');}
 if(menuButton&&nav){menuButton.hidden=false;menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});
