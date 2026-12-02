@@ -1,6 +1,6 @@
 # Cloudflare Pages
 
-Status: live at https://aniketk.pages.dev/. The preferred https://aniket.pages.dev/ hostname was unavailable; Cloudflare assigned the available https://aniketk.pages.dev/ hostname. Keep https://aniket-r2dev2.github.io/portfolio/ active as a fallback.
+Status: live at https://heyaniket.com/ through the `aniketk` Pages project. The project is connected to `main`, with `npm run build` and `dist` output. Keep https://aniketk.pages.dev/ and https://aniket-r2dev2.github.io/portfolio/ available as fallbacks.
 
 ## Project configuration
 
@@ -14,17 +14,13 @@ Status: live at https://aniketk.pages.dev/. The preferred https://aniket.pages.d
 | Build command | npm run build |
 | Build output directory | dist |
 | NODE_VERSION | 22 |
-| PUBLIC_SITE_URL | https://aniketk.pages.dev/ |
+| PUBLIC_SITE_URL | https://heyaniket.com/ |
 
-No backend credentials or paid hosting are needed. The public site bundles React locally and copies the printable public résumé and assets.
+No backend credentials or paid hosting are needed. The public site bundles React locally and copies the printable public résumé and assets. Cloudflare Pages manages DNS routing and HTTPS for the custom domain.
 
 ## Verification
 
-The production site responds over HTTPS. The homepage and résumé load, the bundled React module is referenced, the theme toggle and project filter respond, and Open Graph metadata points to the assigned Pages URL. The repository's Website link points to the verified Pages deployment. GitHub Pages remains published as a fallback.
-
-## Optional custom domain later
-
-The short aniket.is-a.dev name is already registered to someone else. The heyaniket.is-a.dev registration draft is retained only as an optional future alternative; do not submit it or create a DNS record for it without a new decision. If needed, first update its CNAME to the actual Pages hostname and follow https://docs.is-a.dev/guides/cloudflare-pages/.
+The production site responds over HTTPS. The homepage and résumé load, the bundled React module is referenced, the theme toggle and project filter respond, and Open Graph metadata points to the production hostname. The GitHub Pages fallback remains published.
 
 References:
 - https://developers.cloudflare.com/pages/get-started/git-integration/
