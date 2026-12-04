@@ -1,0 +1,86 @@
+name: Refresh public contributions
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/contributions.yml'
+      - 'scripts/contributions.mjs'
+      - 'test/contributions.test.mjs'
+      - 'data/contributions.json'
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-contribution-refresh
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify live public upstream data without writing files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/contributions.mjs --verify-live
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify upstream and generate static content
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/contributions.mjs
+      - name: Validate update
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:browser
+          git diff --check
+      - name: Propose reviewed update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html resume.html data/contributions.json; then
+            echo 'No contribution changes.'
+            exit 0
+          fi
+          # Never push to main or overwrite a previous proposal.
+          heads=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')
+          if grep -q '^automation/contributions-' <<< "$heads"; then
+            echo 'An earlier contribution refresh awaits review.'
+            exit 0
+          fi
+          branch="automation/contributions-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html resume.html data/contributions.json
+          git commit -m 'Refresh verified public contributions'
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title 'Refresh verified public contributions' --body 'Generated from verified public upstream merged pull requests. Unit, build and browser tests passed in the refresh workflow. Review the diff and exact-head CI before merging.'
+          # GITHUB_TOKEN-created PRs may not trigger pull_request CI.
+          # Explicit workflow_dispatch is an allowed exception.
+          gh workflow run ci.yml --ref "$branch"

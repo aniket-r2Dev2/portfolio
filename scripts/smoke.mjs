@@ -12,7 +12,7 @@ try{
  await page.goto(url);await page.waitForSelector('html[data-ready=true]');
  assert.ok(await page.getByRole('heading',{level:1}).isVisible());
  assert.equal(await page.locator('#projects .project').count(),3);
- assert.equal(await page.locator('#opensource .link-row').count(),3);
+ assert.equal(await page.locator('#opensource .link-row').count(),3);assert.equal(await page.getByRole('link',{name:'Read Watchvane case study'}).count(),1);
  assert.match(await page.locator('[data-tenure]').textContent(),/\d+ yr/);
  const scheme=async(p)=>p.evaluate(()=>({scheme:getComputedStyle(document.documentElement).colorScheme,bg:getComputedStyle(document.body).backgroundColor}));
  assert.deepEqual(await scheme(page),{scheme:'light',bg:'rgb(247, 247, 245)'});
@@ -40,7 +40,7 @@ try{
  const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},colorScheme:'dark'});const plain=await fallback.newPage();await plain.goto(url);assert.deepEqual(await scheme(plain),{scheme:'dark',bg:'rgb(23, 23, 23)'});await plain.emulateMedia({colorScheme:'light'});assert.deepEqual(await scheme(plain),{scheme:'light',bg:'rgb(247, 247, 245)'});assert.ok(await plain.locator('#experience-heading').isVisible());assert.ok(await plain.locator('#projects-heading').isVisible());assert.ok(await plain.locator('#site-navigation a[href="#projects"]').isVisible());await plain.locator('#experience summary').first().click();assert.ok(await plain.locator('#experience .row-detail').first().isVisible());
  const dark404=await fallback.newPage();await dark404.emulateMedia({colorScheme:'dark'});await dark404.goto(url+'404.html');assert.deepEqual(await scheme(dark404),{scheme:'dark',bg:'rgb(23, 23, 23)'});
  const cases=await context.newPage();await cases.goto(url);await cases.getByRole('link',{name:'Read PaperKit case study'}).click();assert.equal(new URL(cases.url()).hash,'#paperkit');assert.equal(await cases.locator('.case-study').count(),3);assert.equal(await cases.locator('link[rel=canonical]').getAttribute('href'),'https://heyaniket.com/projects.html');assert.ok(await cases.getByRole('heading',{name:'PaperKit',exact:true}).isVisible());await cases.emulateMedia({colorScheme:'dark'});assert.deepEqual(await scheme(cases),{scheme:'dark',bg:'rgb(23, 23, 23)'});
- await plain.goto(url+'projects.html#streamhub');assert.ok(await plain.getByRole('heading',{name:'StreamHub',exact:true}).isVisible());assert.equal(await plain.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await plain.getByRole('link',{name:'Back to portfolio'}).click();assert.equal(new URL(plain.url()).hash,'#projects');
+ await plain.goto(url+'projects.html#watchvane');assert.ok(await plain.getByRole('heading',{name:'Watchvane',exact:true}).isVisible());assert.equal(await plain.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await plain.getByRole('link',{name:'Back to portfolio'}).click();assert.equal(new URL(plain.url()).hash,'#projects');
  for(const asset of ['assets/styles.css','src/portfolio.js','src/tenure.js','404.html','projects.html','robots.txt','sitemap.xml'])assert.equal((await page.request.get(url+asset)).status(),200,asset);
  console.log('Static desktop/mobile, no-JS navigation, details, system theme switching (including no JS), dark 404 and light résumé printing, local assets, résumé, static case studies, reduced motion and zero external runtime requests passed.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
