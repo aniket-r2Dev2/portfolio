@@ -6,10 +6,14 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "test:browser": "node scripts/smoke.mjs"
+    "test:browser": "node scripts/smoke.mjs",
+    "test:a11y": "node scripts/accessibility.mjs",
+    "test:lighthouse": "node scripts/lighthouse.mjs"
   },
   "devDependencies": {
-    "playwright": "1.52.0"
+    "playwright": "1.52.0",
+    "axe-core": "4.10.3",
+    "lighthouse": "12.8.2"
   },
   "engines": {
     "node": ">=22"
