@@ -13,6 +13,7 @@ try{
   const page=await context.newPage();
   for(const route of routes){
    const response=await page.goto(origin+route);assert.equal(response.status(),200);
+   assert.equal(await page.evaluate(()=>document.documentElement.textContent.includes(String.fromCodePoint(8212))),false,route+' contains a forbidden punctuation mark');
    const info=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,scheme:getComputedStyle(document.documentElement).colorScheme,bg:getComputedStyle(document.body).backgroundColor,nav:[...document.querySelectorAll('.primary-nav a')].map(a=>({height:a.getBoundingClientRect().height,visible:!!a.getClientRects().length})),headings:document.querySelectorAll('h1').length}));
    assert.equal(info.overflow,false,route+' '+width+' '+colorScheme);assert.equal(info.scheme,colorScheme);assert.equal(info.bg,colorScheme==='light'?'rgb(247, 247, 245)':'rgb(23, 23, 23)');assert.equal(info.headings,1);assert.equal(info.nav.length,5);assert.ok(info.nav.every(a=>a.visible&&a.height>=44));
    if(width===390||width===1440)await page.screenshot({path:'ux-screenshots/'+(route==='/'?'home':route.slice(1,-5))+'-'+colorScheme+'-'+width+'.png',fullPage:true,animations:'disabled'});
