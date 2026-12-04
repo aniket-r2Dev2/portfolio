@@ -16,3 +16,5 @@ npm run build
 Hosted on GitHub Pages. [Roadmap](https://github.com/aniket-r2Dev2/portfolio/issues/2).
 
 The daily contribution-refresh workflow verifies public upstream PRs and proposes a tested update when the latest three change. Review and merge its PR only after CI passes. No runtime API calls. The repository must permit Actions to create pull requests; if disabled, the refresh fails safely without changing main.
+
+Project artwork is sourced from pinned original repositories; see [asset provenance](assets/projects/SOURCES.md). The showcase checks enforce local asset loading, dimensions, and source-size budgets.
