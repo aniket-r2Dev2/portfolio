@@ -20,3 +20,5 @@ The daily contribution-refresh workflow verifies public upstream PRs and propose
 Project artwork is sourced from pinned original repositories; see [asset provenance](assets/projects/SOURCES.md). The showcase checks enforce local asset loading, dimensions, and source-size budgets.
 
 Copy style: never use em dashes in authored text, metadata, documentation, generated content or commit messages. Prefer full stops, commas or colons. Use links to project websites and repositories instead of application screenshots; keep CI browser captures only for regression testing.
+
+Cross-browser regression checks run on Chromium, Firefox and WebKit. Public deployment verification compares the deployed pages and local assets to main, checks a genuine missing-page response, and reports the separately hosted project domains. Run Verify public deployment manually when needed. Lab performance and automated accessibility results do not replace manual assistive-technology or real-user testing.
