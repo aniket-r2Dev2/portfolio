@@ -16,8 +16,9 @@ try{
     try{
      for(const path of routes){
       const response=await page.goto(origin+path);assert.equal(response.status(),200);
-      const state=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,scheme:getComputedStyle(document.documentElement).colorScheme,nav:[...document.querySelectorAll('.primary-nav a')].map(a=>a.getBoundingClientRect().height),marks:[...document.querySelectorAll('img.project-mark')].every(i=>i.complete&&i.naturalWidth>0),dash:document.documentElement.textContent.includes(String.fromCodePoint(8212))}));
-      assert.equal(state.overflow,false,engine+' '+path+' '+width+' '+colorScheme);assert.equal(state.scheme,colorScheme);assert.equal(state.nav.length,5);assert.ok(state.nav.every(h=>h>=44));assert.ok(state.marks);assert.equal(state.dash,false);
+      await page.waitForFunction(()=>[...document.querySelectorAll('img.project-mark')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:10000});
+      const state=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,scheme:getComputedStyle(document.documentElement).colorScheme,nav:[...document.querySelectorAll('.primary-nav a')].map(a=>a.getBoundingClientRect().height),marks:[...document.querySelectorAll('img.project-mark')].every(i=>i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width===44&&i.getBoundingClientRect().height===44),dash:document.documentElement.textContent.includes(String.fromCodePoint(8212))}));
+      assert.equal(state.overflow,false,engine+' '+path+' '+width+' '+colorScheme);assert.equal(state.scheme,colorScheme);assert.equal(state.nav.length,5);assert.ok(state.nav.every(h=>h>=44));assert.ok(state.marks,engine+' '+path+' project mark load and dimensions');assert.equal(state.dash,false);
       results.push({engine,path,width,colorScheme,passed:true});
      }
     }finally{await context.close();}
@@ -32,7 +33,7 @@ try{
     const project=page.getByRole('link',{name:'Read Watchvane case study'});await project.focus();await Promise.all([page.waitForURL(u=>u.pathname==='/projects.html'&&u.hash==='#watchvane'),page.keyboard.press('Enter')]);assert.ok(await page.getByRole('heading',{name:'Watchvane',exact:true}).isVisible());
     const resume=page.locator('.primary-nav').getByRole('link',{name:'Résumé',exact:true});await resume.focus();await Promise.all([page.waitForURL(u=>u.pathname==='/resume.html'),page.keyboard.press('Enter')]);await page.waitForSelector('html[data-ready=true]');assert.ok(await page.getByRole('button',{name:'Print / Save PDF'}).isVisible());
     // Exercise focus visibility while the desktop header is sticky.
-    await page.locator('main a').last().focus();const visible=await page.evaluate(()=>{const e=document.activeElement,r=e.getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect();return r.bottom>header.bottom&&r.top<innerHeight&&getComputedStyle(e).outlineStyle!=='none';});assert.ok(visible,engine+' focused link is obscured');
+    await page.locator('main a').last().focus();await page.waitForFunction(()=>{const e=document.activeElement,r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;});const visible=await page.evaluate(()=>{const e=document.activeElement,r=e.getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect();return r.bottom>header.bottom&&r.top<innerHeight&&getComputedStyle(e).outlineStyle!=='none';});assert.ok(visible,engine+' focused link is obscured');
     await page.emulateMedia({media:'print',colorScheme:'dark'});assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');assert.equal(await page.locator('.site-header').isVisible(),false);
    }finally{await context.close();}
    console.log(engine+' passed 24 responsive route/theme combinations and keyboard journeys.');
