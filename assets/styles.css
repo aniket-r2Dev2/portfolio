@@ -120,3 +120,9 @@ summary::after{content:"+";color:var(--accent);font-size:21px;line-height:1;flex
 .resume-page a,.section-intro a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-height:500px){.site-header{position:static}html{scroll-padding-top:16px}}
 @media(forced-colors:active){.button,.button-secondary,.project,.project-icon{border:1px solid ButtonText}a:focus-visible,button:focus-visible,summary:focus-visible,main:focus-visible{outline:2px solid Highlight}}
+
+/* Authentic project marks: local SVGs, reserved dimensions and decorative semantics. */
+.project-mark{display:block;object-fit:contain;border:0;background:transparent;width:44px;height:44px;flex:none}
+.case-heading{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-3)}
+.case-heading h2{margin:0;min-width:0}
+@media(forced-colors:active){.project-mark{forced-color-adjust:none}}
