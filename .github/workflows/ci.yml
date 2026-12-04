@@ -20,6 +20,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: node scripts/ux-smoke.mjs
+      - run: npm run test:a11y
+      - run: npm run test:lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-quality-reports
+          path: quality-reports
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-ux-screenshots
