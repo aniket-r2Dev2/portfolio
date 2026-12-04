@@ -1,5 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {hasEmDash,normalizeCopy} from './copy-style.mjs';
 
 const author='aniket-r2dev2',start='<!-- contributions:start -->',end='<!-- contributions:end -->';
 const repoPattern=/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/;
@@ -11,7 +12,7 @@ export function validateSnapshot(rows){
  if(!Array.isArray(rows)||rows.length!==3)throw Error('Expected three verified public contributions');
  const seen=new Set();
  for(const r of rows){
-  if(!r||typeof r.repo!=='string'||!repoPattern.test(r.repo)||r.repo.split('/')[0].toLowerCase()===author||!Number.isSafeInteger(r.number)||r.number<1||typeof r.title!=='string'||!r.title.trim()||r.title.length>500||/[\u0000-\u001f\u007f]/.test(r.title)||!validDate(r.mergedAt))throw Error('Invalid contribution');
+  if(!r||typeof r.repo!=='string'||!repoPattern.test(r.repo)||r.repo.split('/')[0].toLowerCase()===author||!Number.isSafeInteger(r.number)||r.number<1||typeof r.title!=='string'||!r.title.trim()||hasEmDash(r.title)||r.title.length>500||/[\u0000-\u001f\u007f]/.test(r.title)||!validDate(r.mergedAt))throw Error('Invalid contribution');
   const key=link(r).toLowerCase();if(seen.has(key))throw Error('Duplicate contribution');seen.add(key);
  }
  for(let i=1;i<rows.length;i++)if(compare(rows[i-1],rows[i])>0)throw Error('Contributions are not sorted');
@@ -21,7 +22,7 @@ function compare(a,b){return b.mergedAt.localeCompare(a.mergedAt)||link(a).toLow
 export function fromPull(p){
  if(!p||p.merged!==true||p.user?.login?.toLowerCase()!==author||p.base?.repo?.private!==false)return null;
  const repo=p.base.repo.full_name;if(typeof repo!=='string'||!repoPattern.test(repo)||repo.split('/')[0].toLowerCase()===author)return null;
- const r={repo,number:p.number,title:p.title,mergedAt:p.merged_at};
+ const r={repo,number:p.number,title:typeof p.title==='string'?normalizeCopy(p.title):p.title,mergedAt:p.merged_at};
  if(p.html_url?.toLowerCase()!==link(r).toLowerCase())throw Error('Unexpected PR URL');
  return r;
 }
