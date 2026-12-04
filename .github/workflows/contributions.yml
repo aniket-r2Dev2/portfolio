@@ -3,14 +3,37 @@ on:
   schedule:
     - cron: '17 2 * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/contributions.yml'
+      - 'scripts/contributions.mjs'
+      - 'test/contributions.test.mjs'
+      - 'data/contributions.json'
 permissions:
   contents: read
 concurrency:
   group: portfolio-contribution-refresh
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify live public upstream data without writing files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/contributions.mjs --verify-live
   refresh:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -45,8 +68,8 @@ jobs:
             exit 0
           fi
           # Never push to main or overwrite a previous proposal.
-          existing=$(gh pr list --state open --search 'head:automation/contributions-' --json number --jq 'length')
-          if [ "$existing" != 0 ]; then
+          heads=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')
+          if grep -q '^automation/contributions-' <<< "$heads"; then
             echo 'An earlier contribution refresh awaits review.'
             exit 0
           fi

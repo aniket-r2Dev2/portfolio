@@ -71,7 +71,7 @@ export async function refresh({api,write=true}={}){
  const current=validateSnapshot(JSON.parse(await readFile('data/contributions.json','utf8')));
  // Refuse to replace the snapshot with older search results or remove an existing
  // latest record unless it was displaced by a newer verified contribution.
- if(compare(rows[0],current[0])>0||compare(rows[2],current[2])>0)throw Error('GitHub returned a stale snapshot');
+ if(rows.some((r,i)=>compare(r,current[i])>0))throw Error('GitHub returned a stale snapshot');
  const pages=await Promise.all([['index.html','home'],['resume.html','resume']].map(async([path,kind])=>({path,content:replaceRows(await readFile(path,'utf8'),rows,kind)})));
  if(write){for(const p of pages)await writeFile(p.path,p.content);await writeFile('data/contributions.json',JSON.stringify(rows,null,2)+'\n');}
  return rows;
