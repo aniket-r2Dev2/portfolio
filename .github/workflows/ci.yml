@@ -19,6 +19,11 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - run: node scripts/ux-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-ux-screenshots
+          path: ux-screenshots
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-static-build
