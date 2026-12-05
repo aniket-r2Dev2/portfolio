@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
-const allowed=new Set(['index.html','projects.html','resume.html','404.html','robots.txt','sitemap.xml','assets/styles.css','assets/favicon.svg','assets/og.svg','assets/projects/paperkit.svg','assets/projects/watchvane.svg','src/portfolio.js','src/tenure.js']);
+const allowed=new Set(['index.html','projects.html','resume.html','404.html','robots.txt','sitemap.xml','assets/styles.css','assets/favicon.svg','assets/og.svg','assets/projects/paperkit.svg','assets/projects/voca.svg','assets/projects/watchvane.svg','assets/projects/splitlume.svg','src/portfolio.js','src/tenure.js']);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
 export function staticServer(root='.'){
  const dir=resolve(root);
