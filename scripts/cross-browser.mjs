@@ -16,7 +16,8 @@ try{
     try{
      for(const path of routes){
       const response=await page.goto(origin+path);assert.equal(response.status(),200);
-      const marks=await page.locator('img.project-mark').evaluateAll(async imgs=>Promise.all(imgs.map(async i=>{try{await i.decode();return {src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height}}catch(error){return {src:i.getAttribute('src'),loaded:false,error:String(error)}}})));
+      try{await page.waitForFunction(()=>[...document.querySelectorAll('img.project-mark')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:10000});}catch{const failed=await page.locator('img.project-mark').evaluateAll(imgs=>imgs.map(i=>({src:i.getAttribute('src'),complete:i.complete,naturalWidth:i.naturalWidth})));throw Error(engine+' '+path+' '+width+' '+colorScheme+' failed project image load: '+JSON.stringify(failed));}
+      const marks=await page.locator('img.project-mark').evaluateAll(imgs=>imgs.map(i=>({src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height})));
       const state=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,scheme:getComputedStyle(document.documentElement).colorScheme,nav:[...document.querySelectorAll('.primary-nav a')].map(a=>a.getBoundingClientRect().height),dash:document.documentElement.textContent.includes(String.fromCodePoint(8212))}));
       assert.equal(state.overflow,false,engine+' '+path+' '+width+' '+colorScheme);assert.equal(state.scheme,colorScheme);assert.equal(state.nav.length,5);assert.ok(state.nav.every(h=>h>=44));assert.ok(marks.every(i=>i.loaded&&i.width===44&&i.height===44),engine+' '+path+' '+width+' '+colorScheme+' project marks: '+JSON.stringify(marks));assert.equal(state.dash,false);
       results.push({engine,path,width,colorScheme,passed:true});
