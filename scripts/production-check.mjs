@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url';
 import {hasEmDash} from './copy-style.mjs';
 export const origin='https://heyaniket.com';
 export const pages=[['/','index.html'],['/projects.html','projects.html'],['/resume.html','resume.html']];
-export const assets=['/assets/styles.css','/assets/og.svg','/src/portfolio.js','/src/tenure.js','/assets/projects/paperkit.svg','/assets/projects/voca.svg','/assets/projects/watchvane.svg','/assets/projects/splitlume.svg','/robots.txt','/sitemap.xml'];
+export const assets=['/assets/styles.css','/assets/favicon.svg','/assets/og.svg','/src/portfolio.js','/src/tenure.js','/assets/projects/paperkit.svg','/assets/projects/voca.svg','/assets/projects/watchvane.svg','/assets/projects/splitlume.svg','/robots.txt','/sitemap.xml'];
 export const projects=['https://paperkit.heyaniket.com/','https://voca.heyaniket.com/'];
 export async function inspect(url,{fetcher=fetch,expected,status=200,strictOrigin=true,html=false}={}){
  const response=await fetcher(url,{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache'}});
@@ -17,12 +17,15 @@ export async function inspect(url,{fetcher=fetch,expected,status=200,strictOrigi
  return {url:actual.href,status:response.status,bytes:Buffer.byteLength(body),hasEmDash:hasEmDash(body)};
 }
 export async function verify({fetcher=fetch,read=readFile}={}){
+ async function record(url,options,group){try{return {group,requested:url,passed:true,...await inspect(url,{fetcher,...options})};}catch(e){return {group,requested:url,passed:false,error:String(e.message)};}}
+ const checks=[];
+ for(const [path,file] of pages)checks.push([origin+path,{expected:await read(file,'utf8'),html:true},'portfolio']);
+ for(const path of assets)checks.push([origin+path,{expected:await read(path.slice(1),'utf8')},'portfolio']);
+ checks.push([origin+'/portfolio-missing-page-verification-2026',{expected:await read('404.html','utf8'),status:404,html:true},'portfolio']);
+ for(const url of projects)checks.push([url,{html:true},'project']);
+ // Bound simultaneous connections and keep report order deterministic.
  const results=[];
- async function record(url,options,group){try{results.push({group,requested:url,passed:true,...await inspect(url,{fetcher,...options})});}catch(e){results.push({group,requested:url,passed:false,error:String(e.message)});}}
- for(const [path,file] of pages)await record(origin+path,{expected:await read(file,'utf8'),html:true},'portfolio');
- for(const path of assets)await record(origin+path,{expected:await read(path.slice(1),'utf8')},'portfolio');
- await record(origin+'/portfolio-missing-page-verification-2026',{expected:await read('404.html','utf8'),status:404,html:true},'portfolio');
- for(const url of projects)await record(url,{html:true},'project');
+ for(let offset=0;offset<checks.length;offset+=4)results.push(...await Promise.all(checks.slice(offset,offset+4).map(args=>record(...args))));
  return results;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
