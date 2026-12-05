@@ -17,7 +17,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: node scripts/cross-browser.mjs
       - run: npm run test:browser
       - run: node scripts/ux-smoke.mjs
       - run: node scripts/showcase-smoke.mjs
