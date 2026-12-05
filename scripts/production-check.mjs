@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url';
 import {hasEmDash} from './copy-style.mjs';
 export const origin='https://heyaniket.com';
 export const pages=[['/','index.html'],['/projects.html','projects.html'],['/resume.html','resume.html']];
-export const assets=['/assets/styles.css','/src/portfolio.js','/src/tenure.js','/assets/projects/paperkit.svg','/assets/projects/watchvane.svg','/robots.txt','/sitemap.xml'];
+export const assets=['/assets/styles.css','/assets/og.svg','/src/portfolio.js','/src/tenure.js','/assets/projects/paperkit.svg','/assets/projects/voca.svg','/assets/projects/watchvane.svg','/assets/projects/splitlume.svg','/robots.txt','/sitemap.xml'];
 export const projects=['https://paperkit.heyaniket.com/','https://voca.heyaniket.com/'];
 export async function inspect(url,{fetcher=fetch,expected,status=200,strictOrigin=true,html=false}={}){
  const response=await fetcher(url,{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache'}});
