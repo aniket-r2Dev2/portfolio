@@ -29,10 +29,10 @@ jobs:
           node-version: 22
       - name: Verify deployed content with bounded retries
         run: |
-          for attempt in 1 2 3 4 5; do
+          for attempt in 1 2 3 4; do
             echo "Production verification attempt $attempt"
             if node scripts/production-check.mjs; then exit 0; fi
-            if [ "$attempt" -lt 5 ]; then sleep 30; fi
+            if [ "$attempt" -lt 4 ]; then sleep 30; fi
           done
           exit 1
       - uses: actions/upload-artifact@v4
