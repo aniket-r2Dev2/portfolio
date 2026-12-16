@@ -1,20 +1,20 @@
 [
   {
-    "repo": "apache/iggy",
-    "number": 5040,
-    "title": "test(node): cover partitioning wire serialization",
-    "mergedAt": "2026-11-30T11:54:12Z"
-  },
-  {
-    "repo": "hemang1404/Argus",
-    "number": 49,
-    "title": "fix(gateway): support Anthropic messages through host-native inference",
-    "mergedAt": "2026-11-28T16:16:02Z"
+    "repo": "grafana/mcp-grafana",
+    "number": 1900,
+    "title": "fix: delegate long-range Prometheus panel interval macros to Grafana",
+    "mergedAt": "2026-12-16T09:02:44Z"
   },
   {
     "repo": "irahardianto/pi-mcp-extension",
-    "number": 380,
-    "title": "docs(oauth): clarify interactive RPC and headless modes",
-    "mergedAt": "2026-11-27T02:44:12Z"
+    "number": 412,
+    "title": "fix(tool-exposure): scope CLI tool filter hints",
+    "mergedAt": "2026-12-16T00:02:40Z"
+  },
+  {
+    "repo": "irahardianto/pi-mcp-extension",
+    "number": 391,
+    "title": "fix(jsonc): strip leading UTF-8 BOM from configuration files",
+    "mergedAt": "2026-12-11T08:12:01Z"
   }
 ]
