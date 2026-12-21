@@ -1,5 +1,11 @@
 [
   {
+    "repo": "ashlesh-t/cognirepo",
+    "number": 512,
+    "title": "Separate possible matches from resolved who_calls callers",
+    "mergedAt": "2026-12-18T05:33:31Z"
+  },
+  {
     "repo": "grafana/mcp-grafana",
     "number": 1900,
     "title": "fix: delegate long-range Prometheus panel interval macros to Grafana",
@@ -10,11 +16,5 @@
     "number": 412,
     "title": "fix(tool-exposure): scope CLI tool filter hints",
     "mergedAt": "2026-12-16T00:02:40Z"
-  },
-  {
-    "repo": "irahardianto/pi-mcp-extension",
-    "number": 391,
-    "title": "fix(jsonc): strip leading UTF-8 BOM from configuration files",
-    "mergedAt": "2026-12-11T08:12:01Z"
   }
 ]

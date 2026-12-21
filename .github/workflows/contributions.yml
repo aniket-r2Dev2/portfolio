@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/contributions.yml'
       - 'scripts/contributions.mjs'
+      - 'scripts/contribution-proposal.mjs'
+      - 'test/contribution-proposal.test.mjs'
       - 'scripts/copy-style.mjs'
       - 'test/contributions.test.mjs'
       - 'data/contributions.json'
@@ -15,6 +17,8 @@ on:
     paths:
       - '.github/workflows/contributions.yml'
       - 'scripts/contributions.mjs'
+      - 'scripts/contribution-proposal.mjs'
+      - 'test/contribution-proposal.test.mjs'
       - 'scripts/copy-style.mjs'
       - 'test/contributions.test.mjs'
       - 'data/contributions.json'
@@ -45,13 +49,14 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write
+      contents: read
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -67,14 +72,51 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:browser
           git diff --check
+      - name: Prepare revision-bound review patch
+        id: patch
+        run: node scripts/contribution-proposal.mjs
+      - uses: actions/upload-artifact@v4
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: contribution-proposal
+          path: quality-reports/contribution-proposal
+          if-no-files-found: error
+  propose:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: contribution-proposal
+          path: quality-reports/contribution-proposal
       - name: Propose reviewed update
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- index.html resume.html data/contributions.json; then
-            echo 'No contribution changes.'
-            exit 0
+          proposal=quality-reports/contribution-proposal
+          if [[ "$(cat "$proposal/base-sha.txt")" != "$(git rev-parse HEAD)" ]]; then
+            echo 'Main changed since validation; refresh from the current revision before proposing.' >&2
+            exit 1
+          fi
+          git apply --check "$proposal/changes.patch"
+          git apply "$proposal/changes.patch"
+          git diff --check
+          # The tested patch may change only the generated files.
+          while IFS= read -r -d '' path; do
+            case "$path" in index.html|resume.html|data/contributions.json) ;; *) echo 'Unexpected tracked change' >&2; exit 1;; esac
+          done < <(git diff --name-only -z HEAD --)
+          if git diff --quiet HEAD -- index.html resume.html data/contributions.json; then
+            echo 'Expected a changed snapshot' >&2
+            exit 1
           fi
           # Never push to main or overwrite a previous proposal.
           heads=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')

@@ -6,7 +6,7 @@ const author='aniket-r2dev2',start='<!-- contributions:start -->',end='<!-- cont
 const repoPattern=/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/;
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace('Z','.000Z');
-const label=r=>({'grafana/mcp-grafana':'Grafana MCP','apache/iggy':'Apache Iggy','hemang1404/argus':'Argus','irahardianto/pi-mcp-extension':'pi-mcp-extension'}[r.toLowerCase()]||r);
+const label=r=>({'ashlesh-t/cognirepo':'CogniRepo','grafana/mcp-grafana':'Grafana MCP','apache/iggy':'Apache Iggy','hemang1404/argus':'Argus','irahardianto/pi-mcp-extension':'pi-mcp-extension'}[r.toLowerCase()]||r);
 const link=r=>'https://github.com/'+r.repo+'/pull/'+r.number;
 export function validateSnapshot(rows){
  if(!Array.isArray(rows)||rows.length!==3)throw Error('Expected three verified public contributions');
