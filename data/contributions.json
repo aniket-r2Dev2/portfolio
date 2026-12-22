@@ -1,5 +1,11 @@
 [
   {
+    "repo": "ThomasCrouzet/icloud-mcp",
+    "number": 422,
+    "title": "fix(release): link release notes to versioned documentation",
+    "mergedAt": "2026-12-21T21:10:01Z"
+  },
+  {
     "repo": "ashlesh-t/cognirepo",
     "number": 512,
     "title": "Separate possible matches from resolved who_calls callers",
@@ -10,11 +16,5 @@
     "number": 1900,
     "title": "fix: delegate long-range Prometheus panel interval macros to Grafana",
     "mergedAt": "2026-12-16T09:02:44Z"
-  },
-  {
-    "repo": "irahardianto/pi-mcp-extension",
-    "number": 412,
-    "title": "fix(tool-exposure): scope CLI tool filter hints",
-    "mergedAt": "2026-12-16T00:02:40Z"
   }
 ]
