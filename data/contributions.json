@@ -1,5 +1,11 @@
 [
   {
+    "repo": "Softeria/ms-365-mcp-server",
+    "number": 910,
+    "title": "feat: add file-based tool exclusions",
+    "mergedAt": "2026-12-24T14:19:33Z"
+  },
+  {
     "repo": "ThomasCrouzet/icloud-mcp",
     "number": 422,
     "title": "fix(release): link release notes to versioned documentation",
@@ -10,11 +16,5 @@
     "number": 512,
     "title": "Separate possible matches from resolved who_calls callers",
     "mergedAt": "2026-12-18T05:33:31Z"
-  },
-  {
-    "repo": "grafana/mcp-grafana",
-    "number": 1900,
-    "title": "fix: delegate long-range Prometheus panel interval macros to Grafana",
-    "mergedAt": "2026-12-16T09:02:44Z"
   }
 ]
